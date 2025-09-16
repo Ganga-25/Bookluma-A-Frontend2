@@ -1,0 +1,266 @@
+<div class="mt-12 p-16">
+  <h3 id="fantacy" class="text-5xl font-extrabold font-serif italic text-teal-600 mb-8 ml-6">Fantacy</h3>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 p-4">
+    <div *ngFor="let item of fantacy" class="group">
+      <div class="w-full h-full bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+        
+        <!-- Sale Badge -->
+        <div class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">SALE</div>
+        
+        <!-- Book Cover -->
+     <div class="relative overflow-hidden h-56 bg-gray-100 flex items-center justify-center">
+  <img 
+    [src]="item.images[0].image" 
+    [alt]="item.title" 
+    class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+  />
+</div>
+
+        
+        <!-- Book Details -->
+        <div class="p-4 flex-grow flex flex-col">
+          <h3 class="text-lg font-bold text-gray-800 mb-1 line-clamp-2">{{item.title}}</h3>
+          <p class="text-sm text-gray-600 mb-3">{{item.author}}</p>
+          
+          <div class="mt-auto">
+            <div class="flex items-center mb-2">
+              <div class="flex text-yellow-400">
+                 <span *ngFor="let star of [1,2,3,4,5]" 
+           [class.text-yellow-400]="star <= item.rating"
+           [class.text-gray-300]="star > item.rating">
+      ★
+    </span>
+              </div>
+              <span class="text-xs text-gray-500 ml-1">{{item.rating}}</span>
+            </div>
+            
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-bold text-gray-900">₹{{item.price}}</span>
+              <a [routerLink]="['/product',item.id]" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded transition-colors">
+                View Book
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="mt-12 p-16">
+  <h3 id="bestseller" class="text-5xl font-extrabold font-serif italic text-teal-600 mb-8 ml-6">Best-Seller</h3>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 p-4">
+    <div *ngFor="let item of bestSellers" class="group">
+      <div class="w-full h-full bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+        
+        <!-- Sale Badge -->
+        <div class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">SALE</div>
+        
+        <!-- Book Cover -->
+       <div class="flex flex-wrap gap-4">
+   <div class="flex space-x-2">
+    <div *ngFor="let img of item.images" class="relative w-32 h-32 bg-gray-100 flex items-center justify-center">
+      <img 
+        [src]="img.image" 
+        [alt]="item.title" 
+        class="w-full h-full object-contain transition-transform duration-500 hover:scale-105"
+      />
+    </div>
+  </div>
+
+        
+        <!-- Book Details -->
+        <div class="p-4 flex-grow flex flex-col">
+          <h3 class="text-lg font-bold text-gray-800 mb-1 line-clamp-2">{{item.title}}</h3>
+          <p class="text-sm text-gray-600 mb-3">{{item.author}}</p>
+          
+          <div class="mt-auto">
+            <div class="flex items-center mb-2">
+              <div class="flex text-yellow-400">
+                 <span *ngFor="let star of [1,2,3,4,5]" 
+           [class.text-yellow-400]="star <= item.rating"
+           [class.text-gray-300]="star > item.rating">
+      ★
+    </span>
+              </div>
+              <span class="text-xs text-gray-500 ml-1">{{item.rating}}</span>
+            </div>
+            
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-bold text-gray-900">₹{{item.price}}</span>
+              <a [routerLink]="['/product',item.id]" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded transition-colors">
+                View Book
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="mt-12 p-16">
+  <h3 id="newarrival" class="text-5xl font-extrabold font-serif italic text-teal-600 mb-8 ml-6">New-Arrivals</h3>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 p-4">
+    <div *ngFor="let item of newArrivals" class="group">
+      <div class="w-full h-full bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+        
+        <!-- Sale Badge -->
+        <div class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">SALE</div>
+        
+        <!-- Book Cover -->
+    <div class="relative overflow-hidden h-56 bg-gray-100 flex items-center justify-center">
+  <img 
+    [src]="item.images[0].image" 
+    [alt]="item.title" 
+    class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" 
+  />
+</div>
+
+        <!-- Book Details -->
+        <div class="p-4 flex-grow flex flex-col">
+          <h3 class="text-lg font-bold text-gray-800 mb-1 line-clamp-2">{{item.title}}</h3>
+          <p class="text-sm text-gray-600 mb-3">{{item.author}}</p>
+          
+          <div class="mt-auto">
+            <div class="flex items-center mb-2">
+              <div class="flex text-yellow-400">
+                 <span *ngFor="let star of [1,2,3,4,5]" 
+           [class.text-yellow-400]="star <= item.rating"
+           [class.text-gray-300]="star > item.rating">
+      ★
+    </span>
+              </div>
+              <span class="text-xs text-gray-500 ml-1">{{item.rating}}</span>
+            </div>
+            
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-bold text-gray-900">₹{{item.price}}</span>
+              <a [routerLink]="['/product',item.id]" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded transition-colors">
+                View Book
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="mt-12 p-16">
+  <h3  class="text-5xl font-extrabold font-serif italic text-teal-600 mb-8 ml-6">Romance</h3>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 p-4">
+    <div *ngFor="let item of romance" class="group">
+      <div class="w-full h-full bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+        
+        <!-- Sale Badge -->
+        <div class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">SALE</div>
+        
+        <!-- Book Cover -->
+        <div class="relative overflow-hidden h-56 bg-gray-100 flex items-center justify-center">
+  <img 
+    [src]="item.images[0].image" 
+    [alt]="item.title" 
+    class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" 
+  />
+</div>
+
+        
+        <!-- Book Details -->
+        <div class="p-4 flex-grow flex flex-col">
+          <h3 class="text-lg font-bold text-gray-800 mb-1 line-clamp-2">{{item.title}}</h3>
+          <p class="text-sm text-gray-600 mb-3">{{item.author}}</p>
+          
+          <div class="mt-auto">
+            <div class="flex items-center mb-2">
+              <div class="flex text-yellow-400">
+                 <span *ngFor="let star of [1,2,3,4,5]" 
+           [class.text-yellow-400]="star <= item.rating"
+           [class.text-gray-300]="star > item.rating">
+      ★
+    </span>
+              </div>
+              <span class="text-xs text-gray-500 ml-1">{{item.rating}}</span>
+            </div>
+            
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-bold text-gray-900">₹{{item.price}}</span>
+              <a [routerLink]="['/product',item.id]" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded transition-colors">
+                View Book
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

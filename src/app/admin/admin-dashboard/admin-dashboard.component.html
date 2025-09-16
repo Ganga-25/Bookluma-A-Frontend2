@@ -1,0 +1,88 @@
+<!-- Welcome Banner -->
+<div *ngIf="showbanner" class="bg-gradient-to-r from-blue-50 to-cyan-50 py-8 px-4 mb-8 rounded-xl shadow-sm border border-blue-100">
+  <h1 class="text-5xl font-bold text-center text-blue-600 animate-fade-in">
+    Welcome to {{pageTitle}}
+  </h1>
+</div>
+
+<!-- Stats Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6 max-w-6xl mx-auto px-4 mb-8">
+  <!-- Total Books -->
+  <div class="bg-gradient-to-br from-blue-600 to-blue-500 text-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm font-medium opacity-90">Total Books</p>
+        <h3 class="text-3xl font-bold mt-1">{{ totalBooks }}</h3>
+      </div>
+      <i class="fa-solid fa-book-open text-3xl opacity-80"></i>
+    </div>
+  </div>
+
+  <!-- Total Users -->
+  <div class="bg-gradient-to-br from-green-600 to-green-500 text-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm font-medium opacity-90">Total Users</p>
+        <h3 class="text-3xl font-bold mt-1">{{ totalUsers }}</h3>
+      </div>
+      <i class="fa-solid fa-users text-3xl opacity-80"></i>
+    </div>
+  </div>
+
+  <!-- Total Orders -->
+  <div class="bg-gradient-to-br from-amber-600 to-amber-500 text-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm font-medium opacity-90">Total Orders</p>
+        <h3 class="text-3xl font-bold mt-1">{{ totalOrders }}</h3>
+      </div>
+      <i class="fa-solid fa-cart-shopping text-3xl opacity-80"></i>
+    </div>
+  </div>
+
+  <!-- Products Sold -->
+  <div class="bg-gradient-to-br from-purple-600 to-purple-500 text-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm font-medium opacity-90">Products Sold</p>
+        <h3 class="text-3xl font-bold mt-1">{{ totalProductsSold }}</h3>
+      </div>
+      <i class="fa-solid fa-box text-3xl opacity-80"></i>
+    </div>
+  </div>
+
+  <!-- Total Revenue -->
+  <div class="bg-gradient-to-br from-pink-600 to-pink-500 text-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm font-medium opacity-90">Revenue</p>
+        <h3 class="text-3xl font-bold mt-1">₹{{ totalRevenue | number:'1.0-0' }}</h3>
+      </div>
+      <i class="fa-solid fa-sack-dollar text-3xl opacity-80"></i>
+    </div>
+  </div>
+</div>
+
+<!-- Chart Container -->
+<div class="bg-white p-6 rounded-xl shadow-md max-w-6xl mx-auto border border-gray-100">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-bold text-gray-800">Website Overview</h2>
+    <div class="flex space-x-2">
+      <button class="px-3 py-1 text-sm bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100 transition-colors">
+        Monthly
+      </button>
+      <button class="px-3 py-1 text-sm bg-gray-50 text-gray-600 rounded-md hover:bg-gray-100 transition-colors">
+        Yearly
+      </button>
+    </div>
+  </div>
+
+  <div class="chart-container" style="position: relative; height:400px; width:100%">
+    <canvas
+      baseChart
+      [data]="barChartData"
+      [type]="barChartType"
+      [options]="barChartOptions">
+    </canvas>
+  </div>
+</div>

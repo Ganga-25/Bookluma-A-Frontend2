@@ -1,0 +1,85 @@
+<div class="min-h-screen bg-gradient-to-br from-amber-50 to-amber-100 py-8">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+
+      <!-- Header -->
+      <div class="bg-cyan-600 px-6 py-4">
+        <h2 class="text-3xl font-bold text-white font-serif">My Orders</h2>
+      </div>
+
+      <!-- Orders Container -->
+      <div class="p-6">
+
+        <!-- Loop through each order -->
+        <div *ngFor="let order of orders" class="mb-8 last:mb-0">
+
+          <!-- Order Header -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between bg-amber-50 rounded-t-lg px-5 py-3 border-b border-amber-200">
+            <div>
+              <p class="text-sm text-amber-800">
+                Order Date: 
+                <span class="font-medium">{{ order.orderDate | date:'medium' }}</span>
+              </p>
+              <p class="text-lg font-semibold">Order #{{ orders.indexOf(order) + 1 }}</p>
+            </div>
+            <div class="mt-2 md:mt-0">
+              <span class="px-3 py-1 rounded-full text-sm font-medium"
+                    [class.bg-green-100]="order.status === 'Delivered'"
+                    [class.text-green-800]="order.status === 'Delivered'"
+                    [class.bg-blue-100]="order.status === 'Shipped'"
+                    [class.text-blue-800]="order.status === 'Shipped'"
+                    [class.bg-amber-100]="order.status === 'Processing'"
+                    [class.text-amber-800]="order.status === 'Processing'">
+                {{ order.status }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Order Items -->
+          <div class="bg-white rounded-b-lg divide-y divide-amber-100">
+            <div *ngFor="let item of order.items" 
+                 class="flex flex-col sm:flex-row gap-4 p-5 hover:bg-amber-50 transition-colors">
+
+              <!-- Image -->
+              <img [src]="item.image" 
+                   alt="{{ item.title }}" 
+                   class="w-20 h-24 sm:w-24 sm:h-32 object-contain rounded-lg border border-amber-200" />
+
+              <!-- Item Details -->
+              <div class="flex-1">
+                <h4 class="text-lg font-semibold text-gray-800">{{ item.title }}</h4>
+                <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm">
+                  <p class="text-gray-600">Price: <span class="font-medium text-gray-800">₹{{ item.price }}</span></p>
+                  <p class="text-gray-600">Quantity: <span class="font-medium text-gray-800">{{ item.quantity }}</span></p>
+                  <p class="text-gray-600">Subtotal: <span class="font-medium text-gray-800">₹{{ item.price * item.quantity }}</span></p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Order Footer -->
+          <div class="flex justify-end mt-2">
+            <div class="bg-white rounded-lg px-5 py-3 shadow-sm border border-amber-200">
+              <p class="text-lg font-bold text-gray-800">Total: ₹{{ order.totalAmount }}</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="orders.length === 0" class="mx-auto w-24 h-24 text-amber-400 mb-4 text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+               stroke="currentColor" class="w-16 h-16 mx-auto">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17
+                     m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <h3 class="text-xl font-medium text-gray-700 mb-2">No orders yet</h3>
+          <p class="text-gray-500">Your order history will appear here</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

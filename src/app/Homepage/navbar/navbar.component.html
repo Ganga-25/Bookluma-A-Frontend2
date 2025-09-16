@@ -1,0 +1,40 @@
+<!-- Category Navigation with Stylish Fonts -->
+<div class="w-full py-5 font-sans">
+  <ul class="flex items-center justify-center divide-x-2 divide-gray-500">
+    <!-- Books Dropdown -->
+    <li class="relative group px-8">
+      <button class="flex items-center text-gray-800 hover:text-rose-500 transition-all duration-300 text-xl font-medium tracking-tight">
+        <span class="font-serif italic">Books</span>
+        <i class="fa-solid fa-angle-down text-xs ml-1.5 mt-1 transition-transform duration-300 group-hover:rotate-180"></i>
+      </button>
+      <div class="absolute left-1/2 -translate-x-1/2 mt-3 hidden group-hover:block bg-white rounded-sm shadow-md z-20 border border-gray-200 min-w-[200px]">
+        <div class="py-1">
+          <a class="block px-5 py-2.5 text-gray-700 hover:bg-gray-200 transition-all duration-200 font-light font-serif"
+             [routerLink]="['/filtered', 7]">Fiction</a>
+          <a class="block px-5 py-2.5 text-gray-700 hover:bg-gray-200 transition-all duration-200 font-light font-serif"
+             [routerLink]="['/filtered', 8]">Romance</a>
+          <a class="block px-5 py-2.5 text-gray-700 hover:bg-gray-200 transition-all duration-200 font-light font-serif"
+             [routerLink]="['/filtered', 4]">Science Fiction</a>
+        </div>
+      </div>
+    </li>
+
+    <!-- Category Links -->
+    <li class="px-8">
+      <a class="text-gray-800 hover:text-rose-500 transition-all duration-300 text-xl font-medium tracking-tight font-serif italic cursor-pointer"
+         (click)="scrollTo('fantacy')">Fantasy</a>
+    </li>
+    <li class="px-8">
+      <a class="text-gray-800 hover:text-rose-500 transition-all duration-300 text-xl font-medium tracking-tight font-serif italic"
+         [routerLink]="['/filtered', 5]">Children</a>
+    </li>
+    <li class="px-8">
+      <a class="text-gray-800 hover:text-rose-500 transition-all duration-300 text-xl font-medium tracking-tight font-serif italic cursor-pointer"
+         (click)="scrollTo('bestseller')">Best Sellers</a>
+    </li>
+    <li class="px-8">
+      <a class="text-gray-800 hover:text-rose-500 transition-all duration-300 text-xl font-medium tracking-tight font-serif italic cursor-pointer"
+         (click)="scrollTo('newarrival')">New Arrivals</a>
+    </li>
+  </ul>
+</div>

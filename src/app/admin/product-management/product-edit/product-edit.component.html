@@ -1,0 +1,138 @@
+<div class="max-w-4xl mx-auto px-4 py-10">
+  <div class="bg-white rounded-3xl shadow-lg border border-gray-200 overflow-hidden">
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-cyan-600 to-blue-600 p-6 text-center">
+      <h2 class="text-3xl font-bold text-white flex items-center justify-center gap-3">
+        <i class="fa-solid fa-cube"></i> Edit Product
+      </h2>
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="onUpdate()" class="p-8 space-y-6">
+
+      <!-- Product Fields Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Title -->
+        <div class="relative">
+          <input type="text" formControlName="title" placeholder=" "
+                 class="peer block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 pt-5 pb-2 text-gray-900 focus:border-cyan-600 focus:ring focus:ring-cyan-100 focus:outline-none" />
+          <label class="absolute left-4 top-2 text-gray-500 text-sm transition-all
+                        peer-placeholder-shown:top-5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base
+                        peer-focus:top-2 peer-focus:text-cyan-600 peer-focus:text-sm">
+            Title
+          </label>
+        </div>
+
+        <!-- Author -->
+        <div class="relative">
+          <input type="text" formControlName="author" placeholder=" "
+                 class="peer block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 pt-5 pb-2 text-gray-900 focus:border-cyan-600 focus:ring focus:ring-cyan-100 focus:outline-none" />
+          <label class="absolute left-4 top-2 text-gray-500 text-sm transition-all
+                        peer-placeholder-shown:top-5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base
+                        peer-focus:top-2 peer-focus:text-cyan-600 peer-focus:text-sm">
+            Author
+          </label>
+        </div>
+
+        <!-- Price -->
+        <div class="relative">
+          <input type="number" formControlName="price" placeholder=" "
+                 class="peer block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 pt-5 pb-2 text-gray-900 focus:border-cyan-600 focus:ring focus:ring-cyan-100 focus:outline-none" />
+          <label class="absolute left-4 top-2 text-gray-500 text-sm transition-all
+                        peer-placeholder-shown:top-5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base
+                        peer-focus:top-2 peer-focus:text-cyan-600 peer-focus:text-sm">
+            Price
+          </label>
+        </div>
+
+        <!-- Category -->
+        <div class="relative">
+          <input type="text" formControlName="categoryId" placeholder=" "
+                 class="peer block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 pt-5 pb-2 text-gray-900 focus:border-cyan-600 focus:ring focus:ring-cyan-100 focus:outline-none" />
+          <label class="absolute left-4 top-2 text-gray-500 text-sm transition-all
+                        peer-placeholder-shown:top-5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base
+                        peer-focus:top-2 peer-focus:text-cyan-600 peer-focus:text-sm">
+            Category
+          </label>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="relative">
+        <textarea formControlName="description" rows="4" placeholder=" "
+                  class="peer block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 pt-5 pb-2 text-gray-900 focus:border-cyan-600 focus:ring focus:ring-cyan-100 focus:outline-none"></textarea>
+        <label class="absolute left-4 top-2 text-gray-500 text-sm transition-all
+                      peer-placeholder-shown:top-5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base
+                      peer-focus:top-2 peer-focus:text-cyan-600 peer-focus:text-sm">
+          Description
+        </label>
+      </div>
+
+      <div>
+  <label class="block mb-2 font-medium text-gray-700">Add New Images</label>
+
+  <!-- Hidden native input -->
+  <input type="file" (change)="onFileChange($event)" multiple
+         id="fileUpload" class="hidden" />
+
+  <!-- Custom button -->
+  <label for="fileUpload"
+         class="cursor-pointer inline-block bg-gray-50 border border-gray-300 rounded-xl px-6 py-3 text-gray-700 hover:bg-gray-100 transition">
+    <i class="fa-solid fa-upload mr-2"></i> Choose Files
+  </label>
+
+  <!-- Selected files preview -->
+  <div *ngIf="selectedFiles.length > 0" class="mt-2 space-y-2">
+    <div *ngFor="let file of selectedFiles; let i = index"
+         class="flex items-center border border-gray-300 rounded-xl overflow-hidden">
+      <span class="flex-1 px-3 py-2 bg-gray-100 text-gray-800">{{ file.name }}</span>
+      <button type="button" (click)="removeSelectedFile(i)"
+              class="px-3 py-2 bg-red-500 text-white hover:bg-red-600 transition-colors">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Stock & Rating Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="relative">
+          <input type="number" formControlName="stock" placeholder=" "
+                 class="peer block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 pt-5 pb-2 text-gray-900 focus:border-cyan-600 focus:ring focus:ring-cyan-100 focus:outline-none" />
+          <label class="absolute left-4 top-2 text-gray-500 text-sm transition-all
+                        peer-placeholder-shown:top-5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base
+                        peer-focus:top-2 peer-focus:text-cyan-600 peer-focus:text-sm">
+            Stock
+          </label>
+        </div>
+
+        <div class="relative">
+          <input type="text" formControlName="rating" placeholder=" "
+                 class="peer block w-full rounded-xl border border-gray-300 bg-gray-50 px-4 pt-5 pb-2 text-gray-900 focus:border-cyan-600 focus:ring focus:ring-cyan-100 focus:outline-none" />
+          <label class="absolute left-4 top-2 text-gray-500 text-sm transition-all
+                        peer-placeholder-shown:top-5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base
+                        peer-focus:top-2 peer-focus:text-cyan-600 peer-focus:text-sm">
+            Rating
+          </label>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <button type="submit" class="bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-8 py-3 rounded-2xl shadow hover:shadow-lg transition">
+          Update Product
+        </button>
+        <button type="button" (click)="toggleActive()"
+                class="bg-amber-500 text-white px-8 py-3 rounded-2xl shadow hover:shadow-lg transition">
+          {{ productForm.get('isActive')?.value ? 'Deactivate' : 'Activate' }}
+        </button>
+        <button type="button" (click)="navigateToAdd()"
+                class="bg-green-600 text-white px-8 py-3 rounded-2xl shadow hover:shadow-lg transition">
+          New Product
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

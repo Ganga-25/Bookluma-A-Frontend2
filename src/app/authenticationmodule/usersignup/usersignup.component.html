@@ -1,0 +1,69 @@
+<div class="min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat relative" 
+     style="background-image: url('/assets/pexels-polina-zimmerman-3747468.jpg')">
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <div class="w-full max-w-md bg-white/90 backdrop-blur-sm rounded-lg shadow-xl relative -top-16 mx-4 my-8">
+    <div class="bg-[rgb(151,100,56)] backdrop-blur-md py-4 px-6 rounded-t-lg">
+      <h2 class="text-xl font-bold text-white text-center font-serif">CREATE AN ACCOUNT</h2>
+    </div>
+    
+    <div class="p-6 space-y-4">
+      <form [formGroup]="userSignup" (ngSubmit)="onSignup()">
+        <!-- Name Field -->
+        <div class="mb-4">
+          <label for="name" class="block text-sm font-medium text-amber-800 mb-1">Name</label>
+          <input formControlName="userName" type="text" id="name"
+                 class="w-full px-3 py-2 font-sans border text-amber-700 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6366f1] focus:border-transparent"
+                 placeholder="Enter your name">
+          <div class="text-red-500 text-xs mt-1" 
+               *ngIf="userSignup.controls['userName'].errors?.['required'] && userSignup.controls['userName'].touched">
+            This is required
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="mb-4">
+          <label for="email" class="block text-sm font-medium text-amber-800 mb-1">Email</label>
+          <input formControlName="userEmail" type="email" id="email"
+                 class="w-full px-3 py-2 font-sans border text-amber-700 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6366f1] focus:border-transparent"
+                 placeholder="Enter your email">
+          <div *ngIf="userSignup.controls['userEmail'].touched">
+            <div class="text-red-500 text-xs mt-1" *ngIf="userSignup.controls['userEmail'].errors?.['required']">
+              This is required
+            </div>
+            <div class="text-red-500 text-xs mt-1" *ngIf="userSignup.controls['userEmail'].errors?.['email']">
+              Valid email is required
+            </div>
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="mb-6">
+          <label for="password" class="block text-sm font-medium text-amber-800 mb-1">Password</label>
+          <input formControlName="userPassword" type="password" id="password"
+                 class="w-full px-3 font-sans py-2 border text-amber-700 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6366f1] focus:border-transparent"
+                 placeholder="Enter a password">
+          <div *ngIf="userSignup.controls['userPassword'].invalid && (userSignup.controls['userPassword'].touched || userSignup.controls['userPassword'].dirty)">
+            <div class="text-red-500 text-xs mt-1" *ngIf="userSignup.controls['userPassword'].errors?.['required']">
+              This is required
+            </div>
+            <div class="text-red-500 text-xs mt-1" *ngIf="userSignup.controls['userPassword'].errors?.['pattern']">
+              Password must be at least 8 characters long and include uppercase, lowercase and special character.
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" [disabled]="!userSignup.valid" 
+                class="w-full py-2 px-4 bg-[rgb(151,100,50)] hover:bg-[rgb(110,78,56)] text-white font-medium rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+          Submit
+        </button>
+      </form>
+
+      <div class="text-center text-sm text-gray-600 mt-4">
+        Already have an account? 
+        <a routerLink="/login" class="font-medium text-[rgb(151,100,56)] hover:text-[#4f46e5] ml-1">Login</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,167 @@
+<div class="min-h-screen bg-gradient-to-br from-amber-50 to-amber-100 p-6 flex items-center justify-center">
+  <div class="flex flex-col lg:flex-row w-full max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden">
+    
+    <!-- Image Section -->
+    <div class="lg:w-1/2 h-96 lg:h-auto relative overflow-hidden">
+      <img 
+        src="https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/fe67f367773215.5b45be0503803.jpg" 
+        alt="Book showcase"
+        class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent flex items-end p-6">
+        <h2 class="text-3xl font-bold text-white font-serif">Expand Your Collection</h2>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="lg:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-amber-900 font-serif mb-2">Add New Product</h1>
+        <p class="text-amber-700">Fill the details to add a new book to your collection</p>
+      </div>
+
+      <!-- ✅ Reactive Form -->
+      <form [formGroup]="addProductForm" (ngSubmit)="submit()" class="space-y-6">
+        
+        <!-- Title -->
+        <div class="relative z-0">
+          <input 
+            type="text"
+            formControlName="title"
+            id="bookTitle"
+            class="block w-full px-4 py-3 text-amber-900 bg-amber-50 rounded-lg border border-amber-200 
+                   focus:border-amber-500 focus:ring-2 focus:ring-amber-300 peer"
+            placeholder=" "
+          >
+          <label for="bookTitle"
+            class="absolute text-sm text-amber-600 duration-300 transform -translate-y-6 scale-75 
+                   top-3 left-4 origin-[0] peer-focus:text-amber-700 peer-placeholder-shown:scale-100 
+                   peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+            <i class="fas fa-book mr-2"></i> Book Title
+          </label>
+        </div>
+
+        <!-- Price -->
+        <div class="relative z-0">
+          <div class="flex items-center">
+            <span class="absolute left-4 text-amber-500">₹</span>
+            <input 
+              type="number"
+              formControlName="price"
+              id="bookPrice"
+              class="block w-full pl-10 pr-4 py-3 text-amber-900 bg-amber-50 rounded-lg border border-amber-200 
+                     focus:border-amber-500 focus:ring-2 focus:ring-amber-300 peer"
+              placeholder=" "
+            >
+          </div>
+          <label for="bookPrice"
+            class="absolute text-sm text-amber-600 duration-300 transform -translate-y-6 scale-75 
+                   top-3 left-4 origin-[0] peer-focus:text-amber-700 peer-placeholder-shown:scale-100 
+                   peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+            <i class="fas fa-tag mr-2"></i> Price
+          </label>
+        </div>
+
+        <!-- Author -->
+        <div class="relative z-0">
+          <input 
+            type="text"
+            formControlName="author"
+            id="bookAuthor"
+            class="block w-full px-4 py-3 text-amber-900 bg-amber-50 rounded-lg border border-amber-200 
+                   focus:border-amber-500 focus:ring-2 focus:ring-amber-300 peer"
+            placeholder=" "
+          >
+          <label for="bookAuthor"
+            class="absolute text-sm text-amber-600 duration-300 transform -translate-y-6 scale-75 
+                   top-3 left-4 origin-[0] peer-focus:text-amber-700 peer-placeholder-shown:scale-100 
+                   peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+            <i class="fas fa-user-pen mr-2"></i> Author
+          </label>
+        </div>
+
+        <!-- Category -->
+        <div class="relative z-0">
+          <input 
+            type="number"
+            formControlName="categoryId"
+            id="bookCategory"
+            class="block w-full px-4 py-3 text-amber-900 bg-amber-50 rounded-lg border border-amber-200 
+                   focus:border-amber-500 focus:ring-2 focus:ring-amber-300 peer"
+            placeholder=" "
+          >
+          <label for="bookCategory"
+            class="absolute text-sm text-amber-600 duration-300 transform -translate-y-6 scale-75 
+                   top-3 left-4 origin-[0] peer-focus:text-amber-700 peer-placeholder-shown:scale-100 
+                   peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+            <i class="fas fa-layer-group mr-2"></i> Category ID
+          </label>
+        </div>
+
+        <!-- Description -->
+        <div class="relative z-0">
+          <textarea 
+            formControlName="description"
+            id="bookDescription"
+            rows="3"
+            class="block w-full px-4 py-3 text-amber-900 bg-amber-50 rounded-lg border border-amber-200 
+                   focus:border-amber-500 focus:ring-2 focus:ring-amber-300 peer"
+            placeholder=" "
+          ></textarea>
+          <label for="bookDescription"
+            class="absolute text-sm text-amber-600 duration-300 transform -translate-y-6 scale-75 
+                   top-3 left-4 origin-[0] peer-focus:text-amber-700 peer-placeholder-shown:scale-100 
+                   peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+            <i class="fas fa-align-left mr-2"></i> Description
+          </label>
+        </div>
+
+       <!-- Multiple Image Upload -->
+<div class="relative z-0">
+  <label class="block mb-2 font-medium text-gray-700">Add New Images</label>
+
+  <!-- Hidden native input -->
+  <input 
+    type="file" 
+    (change)=" onFileSelected($event)" 
+    multiple
+    id="fileUpload" 
+    class="hidden" 
+  />
+
+  <!-- Custom button -->
+  <label 
+    for="fileUpload"
+    class="cursor-pointer inline-block bg-gray-50 border border-gray-300 rounded-xl px-6 py-3 text-gray-700 hover:bg-gray-100 transition"
+  >
+    <i class="fa-solid fa-upload mr-2"></i> Choose Files
+  </label>
+
+  <!-- Selected files preview -->
+  <div *ngIf="selectedFile.length > 0" class="mt-2 space-y-2">
+    <div *ngFor="let file of selectedFile; let i = index"
+         class="flex items-center border border-gray-300 rounded-xl overflow-hidden">
+      <span class="flex-1 px-3 py-2 bg-gray-100 text-gray-800">{{ file.name }}</span>
+      <button 
+        type="button" 
+        (click)="removeSelectedFile(i)"
+        class="px-3 py-2 bg-red-500 text-white hover:bg-red-600 transition-colors"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+
+        <!-- Submit Button -->
+        <button 
+          type="submit"
+          class="w-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 
+                 text-white py-3 px-6 rounded-lg font-medium transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center">
+          <i class="fas fa-plus-circle mr-2"></i> Add Product
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

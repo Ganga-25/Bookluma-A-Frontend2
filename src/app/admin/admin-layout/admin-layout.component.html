@@ -1,0 +1,60 @@
+<nav class="bg-gradient-to-r from-cyan-50 to-blue-50 shadow-lg h-20 flex items-center justify-between px-8 sticky top-0 z-50">
+    <!-- Logo Section -->
+    <div class="text-3xl text-cyan-800 font-serif font-bold flex items-center space-x-2 hover:scale-105 transition-transform duration-300">
+        <i class="fa-solid fa-book-open-reader text-cyan-600"></i>
+        <span>BOOKLUMA</span>
+    </div>
+    
+    <!-- Navigation Links -->
+    <div class="hidden md:block">
+        <ul class="flex space-x-6 text-lg font-medium">
+            <li 
+               (click)="navigateToHome()"
+                class="px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2 text-cyan-700 hover:bg-cyan-100">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </li>
+            <li 
+                (click)="adminDashboard()"
+                class="px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2"
+                [ngClass]="{
+                    'bg-cyan-600 text-white shadow-md': isDashboardActive(),
+                    'text-cyan-700 hover:bg-cyan-100': !isDashboardActive()
+                }">
+                <i class="fa-solid fa-gauge"></i>
+                <span>Dashboard</span>
+            </li>
+            
+            <li 
+                (click)="getProductList()"
+                class="px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2"
+                [ngClass]="{
+                    'bg-cyan-600 text-white shadow-md': isProductManagementisActive(),
+                    'text-cyan-700 hover:bg-cyan-100': !isProductManagementisActive()
+                }">
+                <i class="fa-brands fa-product-hunt"></i>
+                <span>Products</span>
+            </li>
+            
+            <li 
+                (click)="getUserList()"
+                class="px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2"
+                [ngClass]="{
+                    'bg-cyan-600 text-white shadow-md': isUserManagementisActive(),
+                    'text-cyan-700 hover:bg-cyan-100': !isUserManagementisActive()
+                }">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Mobile Menu Button (optional) -->
+    <div class="md:hidden">
+        <button class="text-cyan-700 hover:text-cyan-900 focus:outline-none">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+    </div>
+</nav>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,53 @@
+<div class="bg-gray-100 min-h-screen py-8">
+  <div class="container mx-auto px-4">
+    <h1 class="text-3xl font-bold mb-6 text-center">Shopping Cart</h1>
+
+    <div *ngIf="cartItems.length > 0; else emptyCart" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <div class="lg:col-span-2 space-y-4">
+        <div *ngFor="let item of cartItems" class="bg-white rounded-lg shadow-md p-4 flex flex-col md:flex-row items-center">
+    <img 
+  [src]="item.image" 
+  class="w-24 h-32 object-cover rounded mb-4 md:mb-0 md:mr-6"
+  alt="{{ item.title }}"
+ (click)="goToDetails(item.productId)" 
+/>
+
+    <div class="flex-1 space-y-1">
+            <h2 class="text-lg font-semibold">{{ item.title }}</h2>
+            <p class="text-gray-600">Price: ₹{{ item.price }}</p>
+            <p class="text-gray-600">Quantity: {{ item.quantity || 1 }}</p>
+            <p class="text-gray-900 font-medium">Total: ₹{{ item.price * (item.quantity || 1) }}</p>
+           </div>
+            <div class="py-4">
+    <button *ngIf="item.productId"
+        (click)="deleteCartItems(+item.productId)"
+        class="border cursor-pointer rounded-md py-2 px-2 ml-0.5 bg-red-500">
+  Remove-Item
+</button>
+
+  </div>        </div>
+      </div>
+
+    
+      <div class="bg-white rounded-lg shadow-md p-6 h-fit">
+        <h2 class="text-xl font-semibold mb-4 text-center">Order Summary</h2>
+        <div class="flex justify-between mb-3">
+          <span class="text-gray-700">Subtotal</span>
+          <span class="text-gray-900 font-medium">₹{{ subtotal | number: '1.2-2' }}</span>
+        </div>
+       
+        <hr class="my-4">
+        
+        <button (click)="gotoCheckout()" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded w-full cursor-pointer">
+          Proceed to Checkout  
+        </button>
+      </div>
+    </div>
+
+  
+    <ng-template #emptyCart>
+      <p class="text-gray-500 text-center text-xl mt-10">Your cart is currently empty.</p>
+    </ng-template>
+  </div>
+</div>
